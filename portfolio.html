@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faith Ente | Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showPage('home')">FAITH.</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" onclick="showPage('home')">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="showPage('about')">ABOUT</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="showPage('work')">WORK</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="showPage('skills')">SKILLS</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="showPage('contact')">CONTACT</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        
+        <section id="home" class="page-content active">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <p class="mb-1">Hello, I'm Faith,</p>
+                    <h1 class="hero-title">IT<br>Studdent</h1>
+                    <button class="btn btn-outline-custom mt-4" onclick="showPage('work')">View Portfolio</button>
+                </div>
+                <div class="col-lg-5 text-center mt-5 mt-lg-0">
+                    <img src="IMG_20251219_120450_000.webp" class="profile-circle" alt="Faith Ente">
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="page-content">
+            <h2 class="section-title">About.</h2>
+            <div class="row">
+                <div class="col-lg-9">
+                    <p class="fs-4 mb-5">My name is Faith Ente, a student currently pursuing Bachelor of Science in Information Technology at King's College of the Philippines.</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <h5 class="fw-bold text-uppercase border-bottom-custom">Secondary Education</h5>
+                            <p>Tuba National High School<br>Home Economics (2018–2024)</p>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <h5 class="fw-bold text-uppercase border-bottom-custom">Tertiary Education</h5>
+                            <p>King's College of the Philippines<br>BS in Information Technology (2024–Ongoing)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="work" class="page-content">
+            <h2 class="section-title">Work.</h2>
+            <div class="row g-5">
+                <div class="col-md-6 work-card">
+                    <img src="image1.webp" alt="Asset Management" class="mb-3">
+                    <h4>Digital Asset Records</h4>
+                    <p>Maintaining digital records of IT assets and service requests, ensuring accurate documentation of department inventory.</p>
+                </div>
+                <div class="col-md-6 work-card">
+                    <img src="image2.jpeg" alt="Workflow" class="mb-3">
+                    <h4>Workflow Streamlining</h4>
+                    <p>Applying skills developed from Home Economics background to streamline office workflows and manage digital filing systems.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="page-content">
+            <h2 class="section-title">Skills.</h2>
+            <div class="row align-items-center">
+                <div class="col-md-5">
+                    <img src="image3.webp" class="img-fluid rounded shadow" alt="Soft Skills Cloud">
+                </div>
+                <div class="col-md-7 ps-lg-5 mt-4 mt-md-0">
+                    <ul class="list-unstyled fs-3">
+                        <li class="mb-4">🕒 Time Management</li>
+                        <li class="mb-4">🤝 Patient and Helpful</li>
+                        <li class="mb-4">👂 Good Listening</li>
+                        <li class="mb-4">💻 Basic Technical Support</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="page-content">
+            <h2 class="section-title">Contact.</h2>
+            <div class="row">
+                <div class="col-md-7">
+                    <div class="contact-card">
+                        <p class="text-muted small mb-1">GET IN TOUCH</p>
+                        <h3 class="mb-4">angelfaith09@gmail.com</h3>
+                        <hr>
+                        <div class="mt-4">
+                            <p class="mb-2"><strong>Tel:</strong> +63 905616345</p>
+                            <p class="mb-4"><strong>Address:</strong> Motorpool, Wangal La Trinidad, 123 MC, La Trinidad, Philippines</p>
+                            <button class="btn btn-dark w-100 py-3 fw-bold">SEND MESSAGE</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.page-content');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Show current section
+            document.getElementById(pageId).classList.add('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+
+            // Close mobile menu if open
+            const navMenu = document.getElementById('navbarNav');
+            const bsCollapse = bootstrap.Collapse.getInstance(navMenu);
+            if (bsCollapse) {
+                bsCollapse.hide();
+            }
+        }
+    </script>
+</body>
+</html>
